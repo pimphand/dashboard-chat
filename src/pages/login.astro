@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import LoginForm from '../components/LoginForm.vue';
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Login - Dashboard</title>
+	</head>
+
+	<body>
+		<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+			<div class="max-w-md w-full space-y-8">
+				<div class="bg-white p-8 rounded-lg shadow-md">
+					<LoginForm client:load />
+				</div>
+			</div>
+		</div>
+		
+		<script>
+			// Redirect to dashboard if already authenticated
+			if (typeof window !== 'undefined') {
+				const token = localStorage.getItem('auth_token');
+				const user = localStorage.getItem('auth_user');
+				
+				if (token && user) {
+					window.location.href = '/';
+				}
+			}
+		</script>
+	</body>
+</html>

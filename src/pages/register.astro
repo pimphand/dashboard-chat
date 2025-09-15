@@ -1,0 +1,50 @@
+---
+import "../styles/global.css";
+import RegisterForm from "../components/RegisterForm.vue";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Register - Dashboard</title>
+  </head>
+
+  <body>
+    <div
+      class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8"
+    >
+      <div class="max-w-md w-full space-y-8">
+        <div class="bg-white p-8 rounded-lg shadow-md">
+          <RegisterForm client:load />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Check authentication via API and redirect if already authenticated
+      async function checkAuth() {
+        try {
+          const response = await fetch(
+            "http://127.0.0.1:8080/api/auth/profile",
+            {
+              credentials: "include",
+            }
+          );
+
+          if (response.ok) {
+            window.location.href = "/";
+          }
+        } catch (error) {
+          // User not authenticated, stay on register page
+        }
+      }
+
+      if (typeof window !== "undefined") {
+        checkAuth();
+      }
+    </script>
+  </body>
+</html>
